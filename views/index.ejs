@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#061126">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/pa.css">
+    <title><%= title %> | Novaris</title>
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="Novaris home"><img class="brand-mark" src="/logo.png"
+                alt=""><span>Nova<span class="brand-accent">ris</span></span></a>
+        <div class="course-context"><span class="context-label">Course</span><strong>Build a Website</strong></div>
+    </header>
+    <main class="workspace">
+        <aside class="lesson-panel">
+            <div class="lesson-heading"><span class="eyebrow" id="moduleLabel">Module 01 / 06</span>
+                <h1>Build a website<br>from scratch</h1>
+            </div>
+            <div class="progress-wrap">
+                <div class="progress-meta"><span>Your progress</span><strong id="progressText">0%</strong></div>
+                <div class="progress-track"><span id="progressBar"></span></div>
+            </div>
+            <nav class="lesson-nav" id="lessonNav" aria-label="Course lessons"></nav>
+            <div class="lesson-footer">
+                <div class="tip-icon">i</div>
+                <div><strong>Need a hint?</strong>
+                    <p>Type your code here. Pasting is disabled; quotes and brackets close automatically.</p>
+                </div>
+            </div>
+        </aside>
+        <section class="editor-panel" aria-label="Coding workspace">
+            <div class="panel-toolbar editor-toolbar">
+                <div class="file-tab"><span class="file-dot"></span><span id="fileName">index.html</span></div>
+                <div class="editor-tools"><span class="saved-status"><span class="status-dot"></span>Saved</span><button
+                        class="reset-button" id="resetButton" type="button">Reset</button></div>
+            </div>
+            <div class="editor-wrap">
+                <div class="line-numbers" id="lineNumbers" aria-hidden="true"></div><textarea id="codeEditor"
+                    spellcheck="false" aria-label="Code editor"></textarea>
+            </div>
+            <div class="editor-footer"><span id="languageLabel">HTML</span><span id="cursorPosition">Ln 1, Col 1</span>
+            </div>
+        </section>
+        <section class="console-panel" aria-label="Instructions and console">
+            <div class="instructions" id="instructions">
+                <div class="section-label"><span class="label-number" id="taskNumber">01</span><span id="taskType">HTML
+                        TASK</span></div>
+                <h2 id="taskTitle">Create a heading.</h2>
+                <p id="taskDescription">Build the first piece of your website by adding an <strong>h1</strong> heading
+                    to the page.</p>
+                <div class="reference-block" id="taskReferenceBlock" hidden><span class="example-label"
+                        id="referenceLabel">Available HTML</span><code id="taskReference"></code></div>
+                <div class="example-block"><span class="example-label">Example</span><code
+                        id="taskExample">&lt;h1&gt;My website&lt;/h1&gt;</code></div>
+            </div>
+            <div class="console-divider"></div>
+            <div class="console-output">
+                <div class="output-heading"><span id="outputLabel">CHECKER</span><button id="clearButton"
+                        type="button">Clear</button></div>
+                <div class="output-screen" id="outputScreen"><span class="output-caret">&gt;</span><span
+                        class="muted-output">Complete the task, then run your code.</span></div>
+            </div>
+            <div class="preview-section">
+                <div class="output-heading"><span>LIVE PREVIEW</span><span class="preview-status">Auto-updates</span>
+                </div>
+                <iframe id="previewFrame" title="Live website preview" scrolling="no" sandbox="allow-scripts"></iframe>
+            </div>
+            <div class="run-wrap">
+                <div class="action-row"><button class="run-button" id="runButton" type="button"><span
+                            class="play-icon">&#9654;</span><span id="runLabel">Check task</span><span
+                            class="shortcut">Ctrl
+                            + Enter</span></button><button class="next-button" id="nextButton" type="button" hidden>Next
+                        lesson <span>&#8594;</span></button></div>
+            </div>
+        </section>
+    </main>
+    <script src="/pa.js"></script>
+</body>
+
+</html>

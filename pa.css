@@ -1,0 +1,741 @@
+:root {
+    --ink: #eef3f8;
+    --muted: #8f9dad;
+    --line: #263d55;
+    --panel: #0b1c34;
+    --accent: #dce7ef;
+    --orange: #9fb6c9
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%;
+    overflow: hidden
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background: #061126;
+    font-family: "DM Sans", sans-serif
+}
+
+button,
+textarea {
+    font: inherit
+}
+
+button {
+    cursor: pointer
+}
+
+.topbar {
+    height: 66px;
+    display: flex;
+    align-items: center;
+    padding: 0 28px;
+    border-bottom: 1px solid var(--line);
+    background: #08182d
+}
+
+.brand {
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -.5px
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    object-fit: contain
+}
+
+.brand-accent {
+    color: var(--accent)
+}
+
+.course-context {
+    margin-left: 46px;
+    padding-left: 25px;
+    border-left: 1px solid var(--line);
+    display: flex;
+    gap: 11px;
+    align-items: baseline;
+    font-size: 13px
+}
+
+.context-label,
+.eyebrow {
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    font-size: 10px;
+    font-weight: 600
+}
+
+.top-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 12px;
+    align-items: center
+}
+
+.icon-button,
+.avatar {
+    border: 1px solid var(--line);
+    color: var(--muted);
+    background: transparent;
+    width: 32px;
+    height: 32px
+}
+
+.icon-button:hover {
+    color: var(--ink);
+    border-color: #5d7896
+}
+
+.avatar {
+    border: 0;
+    border-radius: 50%;
+    color: #071326;
+    background: var(--accent);
+    font-size: 11px;
+    font-weight: 700
+}
+
+.workspace {
+    height: calc(100vh - 66px);
+    min-height: 0;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(210px, 22%) minmax(380px, 45%) 1fr
+}
+
+.lesson-panel,
+.console-panel {
+    background: var(--panel)
+}
+
+.lesson-panel {
+    border-right: 1px solid var(--line);
+    padding: 45px 28px 25px;
+    display: flex;
+    flex-direction: column
+}
+
+.lesson-heading h1 {
+    margin: 14px 0 35px;
+    font-size: clamp(22px, 2.2vw, 30px);
+    line-height: 1.12;
+    letter-spacing: -1.2px;
+    font-weight: 600
+}
+
+.progress-meta {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px
+}
+
+.progress-meta strong {
+    color: var(--accent);
+    font-weight: 500
+}
+
+.progress-track {
+    height: 4px;
+    margin-top: 9px;
+    background: #18304a
+}
+
+.progress-track span {
+    display: block;
+    width: 16%;
+    height: 100%;
+    background: var(--accent)
+}
+
+.lesson-nav {
+    margin-top: 43px;
+    display: grid;
+    gap: 5px;
+    max-height: min(52vh, 500px);
+    overflow-y: auto;
+    scrollbar-color: #46617c transparent;
+    scrollbar-width: thin
+}
+
+.lesson-nav::-webkit-scrollbar {
+    width: 5px
+}
+
+.lesson-nav::-webkit-scrollbar-thumb {
+    background: #46617c;
+    border-radius: 4px
+}
+
+.lesson-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 10px;
+    color: var(--muted);
+    text-decoration: none;
+    width: 100%;
+    border-top: 0;
+    border-right: 0;
+    border-bottom: 0;
+    background: transparent;
+    text-align: left;
+    font-family: inherit;
+    font-size: 13px;
+    border-left: 2px solid transparent
+}
+
+.lesson-item:hover {
+    color: var(--ink)
+}
+
+.lesson-item.is-active {
+    color: var(--ink);
+    background: #285d8c;
+    border-left-color: #b9ddfa
+}
+
+.lesson-item.is-active .lesson-state {
+    color: #0a1b30;
+    background: #b9ddfa;
+    border-color: #b9ddfa
+}
+
+.lesson-item.is-complete:not(.is-active) {
+    color: #a9bfd2;
+    background: #193753;
+    border-left-color: #6488a8
+}
+
+.lesson-item.is-locked {
+    cursor: not-allowed;
+    background: #101f35;
+    opacity: .58
+}
+
+.lesson-item.is-locked:hover {
+    color: var(--muted)
+}
+
+.lesson-state {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 1px solid #46617c;
+    border-radius: 50%;
+    color: var(--muted);
+    font-size: 10px
+}
+
+.is-complete .lesson-state {
+    color: var(--accent);
+    border-color: #7893aa
+}
+
+.is-active .lesson-state {
+    color: #071326;
+    background: var(--accent);
+    border-color: var(--accent)
+}
+
+.lesson-arrow {
+    margin-left: auto;
+    color: var(--accent);
+    font-size: 20px;
+    line-height: 10px
+}
+
+.lesson-lock {
+    margin-left: auto;
+    color: #46617c
+}
+
+.lesson-footer {
+    display: flex;
+    gap: 12px;
+    margin-top: auto;
+    padding: 15px 0 0;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    font-size: 11px;
+    line-height: 1.45
+}
+
+.lesson-footer strong {
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 500
+}
+
+.lesson-footer p {
+    max-width: 150px;
+    margin: 4px 0 0
+}
+
+.tip-icon {
+    display: grid;
+    flex: 0 0 20px;
+    place-items: center;
+    height: 20px;
+    border: 1px solid #5b7894;
+    color: var(--accent);
+    font-family: serif;
+    border-radius: 50%
+}
+
+.editor-panel {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: #071326
+}
+
+.panel-toolbar {
+    height: 52px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    padding: 0 20px
+}
+
+.editor-toolbar {
+    justify-content: space-between
+}
+
+.file-tab {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border-bottom: 2px solid var(--accent);
+    color: var(--ink);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px
+}
+
+.file-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--orange)
+}
+
+.editor-tools {
+    display: flex;
+    align-items: center;
+    gap: 17px
+}
+
+.saved-status {
+    color: var(--muted);
+    font-size: 11px
+}
+
+.status-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: #8ba8c0
+}
+
+.reset-button,
+.output-heading button {
+    padding: 0;
+    border: 0;
+    color: var(--muted);
+    background: none;
+    font-size: 11px
+}
+
+.reset-button:hover,
+.output-heading button:hover {
+    color: var(--ink)
+}
+
+.editor-wrap {
+    display: flex;
+    min-height: 400px;
+    flex: 1;
+    padding-top: 28px;
+    overflow: auto
+}
+
+.line-numbers {
+    width: 56px;
+    padding-right: 16px;
+    color: #526057;
+    text-align: right;
+    font: 12px/1.8 "JetBrains Mono", monospace;
+    user-select: none
+}
+
+#codeEditor {
+    width: calc(100% - 56px);
+    min-height: 100%;
+    padding: 0 24px 30px 0;
+    resize: none;
+    outline: 0;
+    border: 0;
+    color: #d6e0d4;
+    background: transparent;
+    font: 13px/1.8 "JetBrains Mono", monospace;
+    tab-size: 2
+}
+
+#codeEditor::selection {
+    color: #15200e;
+    background: var(--accent)
+}
+
+.editor-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px;
+    color: #69756e;
+    border-top: 1px solid var(--line);
+    font: 10px "JetBrains Mono", monospace
+}
+
+.console-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    max-height: 100%;
+    overflow-y: auto;
+    border-left: 1px solid var(--line);
+    scrollbar-color: #46617c transparent;
+    scrollbar-width: thin
+}
+
+.console-panel::-webkit-scrollbar {
+    width: 6px
+}
+
+.console-panel::-webkit-scrollbar-thumb {
+    background: #46617c;
+    border-radius: 4px
+}
+
+.instructions {
+    padding: 45px 34px 35px
+}
+
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 600
+}
+
+.label-number {
+    color: var(--muted);
+    font-family: "JetBrains Mono", monospace
+}
+
+.instructions h2 {
+    margin: 25px 0 14px;
+    color: #f2f5ee;
+    font-size: clamp(23px, 2.2vw, 31px);
+    letter-spacing: -1px;
+    font-weight: 500
+}
+
+.instructions p {
+    max-width: none;
+    margin: 0;
+    color: #a4afa7;
+    font-size: 14px;
+    line-height: 1.65
+}
+
+code {
+    color: var(--accent);
+    font-family: "JetBrains Mono", monospace;
+    font-size: .9em
+}
+
+.instructions strong {
+    color: #e5eee0;
+    font-weight: 500
+}
+
+.example-block {
+    margin-top: 22px;
+    padding: 14px 16px;
+    border-left: 2px solid var(--orange);
+    background: #102640
+}
+
+.reference-block {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-left: 2px solid #6488a8;
+    background: #0e223a
+}
+
+.reference-block[hidden] {
+    display: none
+}
+
+.example-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 9px
+}
+
+.example-block code {
+    display: block;
+    color: #e7eee6;
+    font-size: 11px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere
+}
+
+.reference-block code {
+    display: block;
+    color: #b7c9d8;
+    font-size: 10px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere
+}
+
+.console-divider {
+    border-top: 1px solid var(--line)
+}
+
+.console-output {
+    min-height: 180px;
+    padding: 24px 34px;
+    flex: 0 0 auto
+}
+
+.output-heading {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 600
+}
+
+.output-screen {
+    min-height: 100px;
+    padding-top: 20px;
+    font: 12px/1.8 "JetBrains Mono", monospace
+}
+
+.output-caret {
+    margin-right: 10px;
+    color: var(--accent)
+}
+
+.muted-output {
+    color: #59665d
+}
+
+.console-line {
+    display: block;
+    color: #cbd9c7
+}
+
+.console-error {
+    color: #f19679
+}
+
+.console-success {
+    color: var(--accent)
+}
+
+.preview-section {
+    padding: 0 34px 20px
+}
+
+.preview-status {
+    color: #6684a0;
+    font-size: 9px;
+    letter-spacing: 0
+}
+
+#previewFrame {
+    display: block;
+    width: 100%;
+    height: 560px;
+    margin-top: 12px;
+    border: 1px solid #365575;
+    background: #f4f7fa
+}
+
+.action-row {
+    display: flex;
+    gap: 10px
+}
+
+.run-wrap {
+    padding: 20px 34px 27px;
+    border-top: 1px solid var(--line)
+}
+
+.run-button {
+    flex: 1;
+    height: 45px;
+    border: 0;
+    color: #071326;
+    background: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    transition: background .2s, transform .2s
+}
+
+.run-button:hover {
+    background: #d9ff9b;
+    transform: translateY(-1px)
+}
+
+.next-button {
+    flex: 1;
+    min-width: 120px;
+    height: 45px;
+    margin-top: 0;
+    border: 1px solid #6f89a1;
+    color: var(--accent);
+    background: transparent;
+    font-size: 13px;
+    font-weight: 600
+}
+
+.next-button:hover {
+    background: #285d8c
+}
+
+.next-button span {
+    margin-left: 8px;
+    font-size: 16px
+}
+
+.play-icon {
+    margin-right: 7px;
+    font-size: 9px
+}
+
+.shortcut {
+    float: right;
+    margin: 1px 3px 0 0;
+    color: #6b8149;
+    font: 10px "JetBrains Mono", monospace
+}
+
+@media (max-width:850px) {
+    .workspace {
+        grid-template-columns: 220px 1fr
+    }
+
+    .console-panel {
+        grid-column: 1/-1;
+        border-top: 1px solid var(--line);
+        border-left: 0
+    }
+
+    .instructions {
+        padding-bottom: 25px
+    }
+
+    .console-output {
+        min-height: 130px
+    }
+
+    #previewFrame {
+        height: 480px
+    }
+}
+
+@media (max-width:600px) {
+    .topbar {
+        height: 58px;
+        padding: 0 16px
+    }
+
+    .course-context {
+        display: none
+    }
+
+    .workspace {
+        display: block;
+        min-height: 0;
+        height: calc(100vh - 58px)
+    }
+
+    .lesson-panel {
+        padding: 26px 20px 20px;
+        border-right: 0
+    }
+
+    .lesson-heading h1 {
+        margin: 10px 0 23px;
+        font-size: 24px
+    }
+
+    .lesson-nav {
+        margin-top: 24px;
+        grid-template-columns: 1fr;
+        max-height: 220px;
+        overflow-y: auto
+    }
+
+    .lesson-item {
+        padding: 9px 5px
+    }
+
+    .lesson-footer {
+        display: none
+    }
+
+    .editor-panel {
+        min-height: 410px;
+        border-top: 1px solid var(--line)
+    }
+
+    .instructions,
+    .console-output,
+    .run-wrap {
+        padding-left: 20px;
+        padding-right: 20px
+    }
+
+    .instructions {
+        padding-top: 30px
+    }
+
+    #previewFrame {
+        height: 400px
+    }
+}

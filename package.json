@@ -1,0 +1,18 @@
+{
+  "name": "novaris-website-builder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A browser-based website building course served by Express and EJS.",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
