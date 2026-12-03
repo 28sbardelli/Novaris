@@ -177,6 +177,16 @@ button {
     scrollbar-width: thin
 }
 
+.module-nav-heading {
+    margin: 14px 0 3px;
+    padding: 0 10px;
+    color: #7690a8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 9px;
+    font-weight: 700
+}
+
 .lesson-nav::-webkit-scrollbar {
     width: 5px
 }
@@ -471,6 +481,26 @@ button {
     color: #a4afa7;
     font-size: 14px;
     line-height: 1.65
+}
+
+.lesson-sections {
+    display: grid;
+    gap: 16px;
+    margin-top: 20px
+}
+
+.lesson-section h3 {
+    margin: 0 0 5px;
+    color: #dce7ef;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .3px
+}
+
+.lesson-section p {
+    color: #a4afa7;
+    font-size: 12px;
+    line-height: 1.6
 }
 
 code {
