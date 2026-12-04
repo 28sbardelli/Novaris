@@ -16,6 +16,7 @@ const taskNumber = document.querySelector('#taskNumber');
 const taskType = document.querySelector('#taskType');
 const taskTitle = document.querySelector('#taskTitle');
 const taskDescription = document.querySelector('#taskDescription');
+const taskSections = document.querySelector('#taskSections');
 const taskExample = document.querySelector('#taskExample');
 const taskReferenceBlock = document.querySelector('#taskReferenceBlock');
 const taskReference = document.querySelector('#taskReference');
@@ -92,6 +93,45 @@ const lessons = [
         code: startingCode.htmlComplete, check: code => has('<h1>')(code) && has('<p>')(code) && has('<img[^>]+src=')(code) && has('<a[^>]+href=')(code)
     },
     {
+        phase: 'HTML', module: 'HTML Deep Dive', file: 'index.html',
+        title: 'Build a clear heading hierarchy.',
+        description: 'Organize a long page so people and assistive technology can understand its structure.',
+        sections: [
+            { heading: 'Heading levels', body: 'Use one h1 for the page topic, then h2 headings for major sections. Use h3 for a subsection inside an h2 section; do not choose a heading just because of its visual size.' },
+            { heading: 'Semantic landmarks', body: 'Use header, nav, main, and footer to describe the purpose of page regions. A page should have one main content area.' },
+            { heading: 'Your task', body: 'Create a page heading, a main landmark, and two sections with h2 headings. Give each section a short paragraph.' }
+        ],
+        example: '<header><h1>Field Guide</h1></header>\n<main>\n  <section><h2>Habitats</h2><p>Explore local habitats.</p></section>\n  <section><h2>Wildlife</h2><p>Meet the animals that live here.</p></section>\n</main>',
+        code: '<header>\n  <!-- Add the page h1 -->\n</header>\n<main>\n  <!-- Add two sections, each with an h2 and paragraph -->\n</main>',
+        check: code => /<h1(?:\s[^>]*)?>[\s\S]*?<\/h1>/i.test(code) && /<main[\s>]/i.test(code) && (code.match(/<h2(?:\s[^>]*)?>/gi) || []).length >= 2 && (code.match(/<section(?:\s[^>]*)?>/gi) || []).length >= 2
+    },
+    {
+        phase: 'HTML', module: 'HTML Deep Dive', file: 'index.html',
+        title: 'Create an accessible form.',
+        description: 'Forms collect information. Pair every input with a visible label so its purpose is clear.',
+        sections: [
+            { heading: 'Labels and inputs', body: 'A label for value must exactly match an input id. This connection lets people click the label and helps screen readers announce the field.' },
+            { heading: 'Useful input types', body: 'Choose a type that fits the answer, such as email for an email address. Add a name so submitted data has a meaningful key.' },
+            { heading: 'Your task', body: 'Add a form with a labeled email input and a submit button. Keep the label text visible.' }
+        ],
+        example: '<form>\n  <label for="email">Email address</label>\n  <input id="email" name="email" type="email">\n  <button type="submit">Join</button>\n</form>',
+        code: '<form>\n  <!-- Add a label and matching email input -->\n  <!-- Add a submit button -->\n</form>',
+        check: code => /<form[\s>]/i.test(code) && /<label[^>]+for=["'][^"']+["']/i.test(code) && /<input[^>]+type=["']email["']/i.test(code) && /<button[^>]*type=["']submit["']/i.test(code)
+    },
+    {
+        phase: 'HTML', module: 'HTML Deep Dive', file: 'index.html',
+        title: 'Describe images and links well.',
+        description: 'Make visual content understandable and links predictable with clear text alternatives.',
+        sections: [
+            { heading: 'Alternative text', body: 'Write alt text that conveys the useful information in an image. For a decorative image, use alt="" so it can be skipped.' },
+            { heading: 'Link purpose', body: 'Link text should make sense out of context. Prefer “Read the trail guide” over vague text such as “click here”.' },
+            { heading: 'Your task', body: 'Add an image with descriptive alt text and a link whose wording explains where it goes.' }
+        ],
+        example: '<img src="trail.jpg" alt="A wooden path through a pine forest">\n<a href="https://example.com/trails">Read the trail guide</a>',
+        code: '<!-- Add an image with a src and descriptive alt text -->\n<!-- Add a link with a real URL and descriptive text -->',
+        check: code => /<img[^>]+src=["'][^"']+["'][^>]+alt=["'][^"']+["']/i.test(code) && /<a[^>]+href=["']https?:\/\/[^"']+["'][^>]*>[\s\S]*?<\/a>/i.test(code)
+    },
+    {
         phase: 'CSS',
         file: 'style.css',
         title: 'Change text and background colors.',
@@ -146,6 +186,47 @@ const lessons = [
         code: startingCode.cssComplete, check: code => has('body\\s*\\{')(code) && has('background\\s*:', 'i')(code) && has('(font|color|padding|margin)\\s*:', 'i')(code) && /[.#][a-z][\w-]*\s*\{/.test(code)
     },
     {
+        phase: 'CSS', module: 'CSS Deep Dive', file: 'style.css',
+        title: 'Make a layout responsive.',
+        description: 'Use a media query to adapt a layout when the available screen width changes.',
+        sections: [
+            { heading: 'Mobile-first thinking', body: 'Start with a layout that works in a narrow column. Add a min-width media query when there is enough room for extra columns.' },
+            { heading: 'Breakpoints', body: 'Choose a breakpoint where the content needs it, rather than targeting a particular device. Inside the query, ordinary CSS rules still apply.' },
+            { heading: 'Your task', body: 'Write a media query at 700px or wider and make .recipe-card use a two-column grid there.' }
+        ],
+        example: '@media (min-width: 700px) {\n  .recipe-card { display: grid; grid-template-columns: 1fr 1fr; }\n}',
+        reference: '<article class="recipe-card">\n  <img class="recipe-photo">\n  <div class="recipe-details">Ingredients and steps</div>\n</article>',
+        code: '/* Add a min-width media query */\n',
+        check: code => /@media\s*\(\s*min-width\s*:\s*\d+px\s*\)\s*\{/i.test(code) && /\.recipe-card\s*\{[\s\S]*?display\s*:\s*grid/i.test(code)
+    },
+    {
+        phase: 'CSS', module: 'CSS Deep Dive', file: 'style.css',
+        title: 'Design a card grid.',
+        description: 'CSS Grid makes it easy to align cards in columns while keeping their gaps consistent.',
+        sections: [
+            { heading: 'Grid tracks', body: 'grid-template-columns defines the columns. The repeat() and minmax() functions can let cards fit available space without becoming too narrow.' },
+            { heading: 'Flexible columns', body: 'The fr unit divides leftover space. auto-fit creates as many columns as will fit, which is useful for galleries and card collections.' },
+            { heading: 'Your task', body: 'Turn .card-grid into a responsive grid with columns at least 220px wide and a 16px gap.' }
+        ],
+        example: '.card-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n  gap: 16px;\n}',
+        reference: '<div class="card-grid"><article class="card">One</article><article class="card">Two</article></div>',
+        code: '.card-grid {\n  /* Add a responsive grid definition */\n}',
+        check: code => /\.card-grid\s*\{/i.test(code) && /display\s*:\s*grid/i.test(code) && /grid-template-columns\s*:\s*repeat\(auto-fit,\s*minmax\(220px,\s*1fr\)\)/i.test(code) && /gap\s*:\s*16px/i.test(code)
+    },
+    {
+        phase: 'CSS', module: 'CSS Deep Dive', file: 'style.css',
+        title: 'Style interactive states.',
+        description: 'Give links and buttons clear hover and keyboard-focus states so interaction is easy to follow.',
+        sections: [
+            { heading: 'Pseudo-classes', body: ':hover applies while a pointer is over an element. :focus-visible highlights controls reached with a keyboard.' },
+            { heading: 'Visible focus', body: 'Do not remove the browser outline without replacing it. A strong outline helps keyboard users see where they are on the page.' },
+            { heading: 'Your task', body: 'Add a visible focus-visible outline for buttons and a hover color change for links.' }
+        ],
+        example: 'button:focus-visible { outline: 3px solid #e08b36; outline-offset: 3px; }\na:hover { color: #174f87; }',
+        code: '/* Add :focus-visible and :hover rules */\n',
+        check: code => /button:focus-visible\s*\{[\s\S]*?outline\s*:/i.test(code) && /a:hover\s*\{[\s\S]*?color\s*:/i.test(code)
+    },
+    {
         phase: 'JavaScript',
         file: 'script.js',
         title: 'Use variables.',
@@ -183,17 +264,63 @@ const lessons = [
         title: 'Build an interactive clicker.',
         description: 'The starter already finds the clicker button and creates a clicks counter. Add a click listener to that button; its callback runs on every click. Inside it, add 1 to clicks, then set button.textContent to a message that includes the updated number. In the fuel example, fuel -= 5 changes a number and textContent displays the result; use the same two-step idea, but count clicks upward by one. Note the exact spelling: textContent, not textContext. Test your result by clicking the preview button.',
         example: `// A different example: a button uses fuel\nconst fuelButton = document.querySelector("#fuelButton");\nlet fuel = 50;\n\n// Run this callback whenever the fuel button is clicked\nfuelButton.addEventListener("click", () => {\n  fuel -= 5; // Change the number\n  fuelButton.textContent = "Fuel left: " + fuel; // Display the new number\n});`,
+        id: 'js-clicker',
         code: startingCode.jsProject, check: code => /button\s*\.\s*addEventListener\s*\(\s*["']click["']/.test(code) && /clicks\s*(?:\+\+|\+=\s*1|=\s*clicks\s*\+\s*1)/.test(code) && /button\s*\.\s*textContent\s*=/.test(code)
+    },
+    {
+        phase: 'JavaScript', module: 'JavaScript Deep Dive', file: 'script.js',
+        title: 'Transform data with arrays.',
+        description: 'Use array methods to turn a collection of values into useful output.',
+        sections: [
+            { heading: 'map()', body: 'map() calls a function for each item and returns a new array with the results. It does not change the original array.' },
+            { heading: 'Template strings', body: 'Backticks let you embed an expression with ${...}, which is handy when building a message from each item.' },
+            { heading: 'Your task', body: 'Use map() to create a labels array where each topic becomes “Topic: ” followed by its name, then log the labels.' }
+        ],
+        example: 'const labels = topics.map(topic => `Topic: ${topic}`);\nconsole.log(labels);',
+        code: 'const topics = ["HTML", "CSS", "JavaScript"];\n\n// Use map() to make and log a labels array\n',
+        check: code => /\.map\s*\(/.test(code) && /console\s*\.\s*log\s*\(/.test(code)
+    },
+    {
+        phase: 'JavaScript', module: 'JavaScript Deep Dive', file: 'script.js',
+        title: 'Render a list from data.',
+        description: 'Build page content from an array instead of manually repeating the same HTML.',
+        sections: [
+            { heading: 'Select a container', body: 'querySelector() finds the first matching element. Keep a reference to the container that will hold your generated list.' },
+            { heading: 'Create elements safely', body: 'Create an li for each value and assign its textContent. This treats the value as text rather than interpreting it as HTML.' },
+            { heading: 'Your task', body: 'Loop over topics, create an li for each one, and append each li to the provided ul.' }
+        ],
+        example: 'const list = document.querySelector("#topicList");\nfor (const topic of topics) {\n  const item = document.createElement("li");\n  item.textContent = topic;\n  list.append(item);\n}',
+        reference: '<ul id="topicList"></ul>',
+        code: 'const topics = ["HTML", "CSS", "JavaScript"];\nconst list = document.querySelector("#topicList");\n\n// Create and append an li for each topic\n',
+        check: code => /for\s*\([^)]*\bof\s+topics[^)]*\)\s*\{/.test(code) && /document\s*\.\s*createElement\s*\(["']li["']\)/.test(code) && /list\s*\.\s*append\s*\(/.test(code)
+    },
+    {
+        phase: 'JavaScript', module: 'JavaScript Deep Dive', file: 'script.js',
+        title: 'Validate a form on submit.',
+        description: 'Listen for a form submission and show useful feedback when the required information is missing.',
+        sections: [
+            { heading: 'Listen to submit', body: 'Attach a submit listener to the form. Calling preventDefault() keeps the browser from navigating away while your code checks the values.' },
+            { heading: 'Read and respond', body: 'Read the email field value, then update a message element with textContent. A concise message tells the visitor what to do next.' },
+            { heading: 'Your task', body: 'Add a submit listener, prevent the default action, and show a message in #formMessage using textContent.' }
+        ],
+        example: 'form.addEventListener("submit", event => {\n  event.preventDefault();\n  message.textContent = "Thanks for signing up!";\n});',
+        reference: '<form id="signupForm">...</form>\n<p id="formMessage"></p>',
+        code: 'const form = document.querySelector("#signupForm");\nconst message = document.querySelector("#formMessage");\n\n// Add the submit handler and update the message\n',
+        check: code => /form\s*\.\s*addEventListener\s*\(\s*["']submit["']/.test(code) && /preventDefault\s*\(/.test(code) && /message\s*\.\s*textContent\s*=/.test(code)
     }
 ];
 
-const curriculumVersion = 'website-builder-v3';
+lessons.forEach(lesson => { lesson.module ||= `${lesson.phase} Foundations`; });
+const moduleNames = [...new Set(lessons.map(lesson => lesson.module))];
+const curriculumVersion = 'website-builder-v4';
 const savedState = JSON.parse(localStorage.getItem('codeLabCompletion') || '{}');
 const savedCompletion = savedState.version === curriculumVersion
     ? savedState.completed
-    : savedState.version === 'website-builder-v2' && Array.isArray(savedState.completed)
-        ? savedState.completed.filter(index => index !== lessons.length - 1)
-        : [];
+    : savedState.version === 'website-builder-v3' && Array.isArray(savedState.completed)
+        ? savedState.completed.map(index => index < 5 ? index : index < 10 ? index + 3 : index + 6)
+        : savedState.version === 'website-builder-v2' && Array.isArray(savedState.completed)
+            ? savedState.completed.filter(index => index !== 14).map(index => index < 5 ? index : index < 10 ? index + 3 : index + 6)
+            : [];
 let completed = lessons.map((_, index) => savedCompletion.includes(index));
 let currentIndex = completed.findIndex(isDone => !isDone);
 if (currentIndex === -1) currentIndex = lessons.length - 1;
@@ -208,10 +335,13 @@ function saveProgress() {
 }
 
 function renderNavigation() {
+    let activeModule = '';
     lessonNav.innerHTML = lessons.map((lesson, index) => {
         const locked = index > 0 && !completed[index - 1];
         const state = completed[index] ? '&#10003;' : index + 1;
-        return `<button class="lesson-item ${index === currentIndex ? 'is-active' : ''} ${completed[index] ? 'is-complete' : ''} ${locked ? 'is-locked' : ''}" data-lesson="${index}" type="button" ${locked ? 'disabled' : ''}><span class="lesson-state">${state}</span><span>${lesson.phase}: ${lesson.title}</span>${index === currentIndex ? '<span class="lesson-arrow">&#8250;</span>' : locked ? '<span class="lesson-lock">&#8226;</span>' : ''}</button>`;
+        const heading = lesson.module === activeModule ? '' : `<div class="module-nav-heading">${lesson.module}</div>`;
+        activeModule = lesson.module;
+        return `${heading}<button class="lesson-item ${index === currentIndex ? 'is-active' : ''} ${completed[index] ? 'is-complete' : ''} ${locked ? 'is-locked' : ''}" data-lesson="${index}" type="button" ${locked ? 'disabled' : ''}><span class="lesson-state">${state}</span><span>${lesson.title}</span>${index === currentIndex ? '<span class="lesson-arrow">&#8250;</span>' : locked ? '<span class="lesson-lock">&#8226;</span>' : ''}</button>`;
     }).join('');
     lessonNav.querySelectorAll('[data-lesson]').forEach(button => button.addEventListener('click', () => selectLesson(Number(button.dataset.lesson))));
 }
@@ -220,13 +350,24 @@ function renderLesson() {
     const lesson = lessons[currentIndex];
     currentCode = lesson.code;
     codeEditor.value = currentCode;
-    moduleLabel.textContent = `Module ${String(currentIndex + 1).padStart(2, '0')} / ${String(lessons.length).padStart(2, '0')}`;
+    const moduleNumber = moduleNames.indexOf(lesson.module) + 1;
+    moduleLabel.textContent = `Module ${String(moduleNumber).padStart(2, '0')} / ${String(moduleNames.length).padStart(2, '0')}`;
     fileName.textContent = lesson.file;
     languageLabel.textContent = lesson.phase;
     taskNumber.textContent = String(currentIndex + 1).padStart(2, '0');
     taskType.textContent = `${lesson.phase} TASK`;
     taskTitle.textContent = lesson.title;
     taskDescription.textContent = lesson.description;
+    taskSections.replaceChildren(...(lesson.sections || []).map(section => {
+        const block = document.createElement('section');
+        block.className = 'lesson-section';
+        const heading = document.createElement('h3');
+        heading.textContent = section.heading;
+        const body = document.createElement('p');
+        body.textContent = section.body;
+        block.append(heading, body);
+        return block;
+    }));
     taskExample.textContent = lesson.example;
     taskReferenceBlock.hidden = !lesson.reference;
     taskReference.textContent = lesson.reference || '';
@@ -264,16 +405,21 @@ function renderPreview() {
     } else if (lesson.phase === 'CSS') {
         previewFrame.srcdoc = `${previewStyle}<style>${code}</style><main><h1 id="planet-title">Solar System</h1><article class="museum-label">Museum exhibit</article><div class="photo-strip"><div class="photo">Mountain photo</div><div class="photo">Lake photo</div></div><article class="recipe-card"><h2>Recipe details</h2><p>Fresh ingredients, simple steps.</p></article><article class="moon-card">Europa</article><article class="moon-card">Titan</article></main>`;
     } else {
-        previewFrame.srcdoc = `${previewStyle}<main><h1>My website</h1><p id="previewMessage">JavaScript is ready.</p><button id="countButton">Clicks: 0</button></main><script>${code}</script>`;
+        const previewContent = lesson.id === 'js-render-list'
+            ? '<h1>Topic list</h1><ul id="topicList"></ul>'
+            : lesson.id === 'js-form'
+                ? '<h1>Join the newsletter</h1><form id="signupForm"><label for="email">Email</label><input id="email" name="email" type="email"><button type="submit">Sign up</button></form><p id="formMessage"></p>'
+                : '<h1>My website</h1><p id="previewMessage">JavaScript is ready.</p><button id="countButton">Clicks: 0</button>';
+        previewFrame.srcdoc = `${previewStyle}<main>${previewContent}</main><script>${code}</script>`;
     }
 }
 
 function runCode() {
     const lesson = lessons[currentIndex];
     if (!lesson.check(codeEditor.value)) {
-        if (lesson === lessons[lessons.length - 1] && /button\s*\.\s*textContext\s*=/.test(codeEditor.value)) {
+        if (lesson.id === 'js-clicker' && /button\s*\.\s*textContext\s*=/.test(codeEditor.value)) {
             showOutput('Your click handler and clicks += 1 are on the right track. The property is misspelled: use button.textContent (capital C), not textContext, to update the visible button label.', 'error');
-        } else if (lesson === lessons[lessons.length - 1]) {
+        } else if (lesson.id === 'js-clicker') {
             showOutput('Check that the click handler adds 1 to clicks and then assigns the updated count to button.textContent.', 'error');
         } else {
             showOutput('Not quite. Follow the example and try again.', 'error');
@@ -282,10 +428,18 @@ function runCode() {
         return;
     }
     if (lesson.phase === 'JavaScript') {
-        if (lesson === lessons[lessons.length - 1]) {
+        if (lesson.id === 'js-clicker') {
             try {
                 Function(codeEditor.value);
                 showOutput('Passed! Your interactive project is ready to try in the preview.');
+            } catch (error) {
+                showOutput(`${error.name}: ${error.message}`, 'error');
+                return;
+            }
+        } else if (lesson.id === 'js-render-list' || lesson.id === 'js-form') {
+            try {
+                Function(codeEditor.value);
+                showOutput('Passed! Try the interaction in the live preview.');
             } catch (error) {
                 showOutput(`${error.name}: ${error.message}`, 'error');
                 return;
