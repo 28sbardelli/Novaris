@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#061126">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/pa.css">
+    <title>Document</title>
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+
+<body>
+
+    <div class="panel">
+        <h2>Connection</h2>
+        <p id="status">Connecting...</p>
+
+        <h3>Connected Games</h3>
+        <select id="gameSelect">
+            <option value="">All connected games</option>
+        </select>
+
+        <button onclick="refreshGames()">Refresh Games</button>
+    </div>
+
+    <div class="panel">
+        <h2>Game Commands</h2>
+
+        <button onclick="sendCommand('OPEN_DOOR')">
+            Open Door
+        </button>
+
+        <button onclick="sendCommand('CLOSE_DOOR')">
+            Close Door
+        </button>
+
+        <button onclick="sendCommand('SEND_ID')">
+            Show the client's id
+        </button>
+    </div>
+
+    <div class="panel">
+        <h2>Event Log</h2>
+        <div id="log"></div>
+    </div>
+
+    <script>
+        const socket = io();
+
+        const statusEl = document.getElementById("status");
+        const gameSelect = document.getElementById("gameSelect");
+        const logEl = document.getElementById("log");
+
+        function log(message) {
+            const line = document.createElement("div");
+            line.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logEl.prepend(line);
+        }
+
+        socket.on("connect", () => {
+            statusEl.textContent = "Connected to server";
+            statusEl.style.color = "lightgreen";
+
+            log("Dashboard connected");
+            refreshGames();
+        });
+
+        socket.on("disconnect", () => {
+            statusEl.textContent = "Disconnected";
+            statusEl.style.color = "red";
+            log("Server disconnected");
+        });
+
+        socket.on("gameList", (games) => {
+            updateGameList(games);
+        });
+
+        socket.on("commandError", (error) => {
+            log("ERROR: " + error);
+        });
+
+        function refreshGames() {
+            socket.emit("getGames");
+        }
+
+        function updateGameList(games) {
+            const previous = gameSelect.value;
+
+            gameSelect.innerHTML =
+                '<option value="">All connected games</option>';
+
+            games.forEach(game => {
+                const option = document.createElement("option");
+
+                option.value = game.id;
+                option.textContent = game.name + " (" + game.id + ")";
+
+                gameSelect.appendChild(option);
+            });
+
+            if (previous) {
+                gameSelect.value = previous;
+            }
+
+            log("Game list updated: " + games.length + " game(s)");
+        }
+
+        function sendCommand(command, args = {}) {
+            const target = gameSelect.value || null;
+
+            socket.emit("gameCommand", {
+                command,
+                args,
+                target
+            });
+
+            log("Sent command: " + command);
+        }
+    </script>
+
+</body>
+
+</html>
