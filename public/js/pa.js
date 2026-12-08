@@ -21,11 +21,11 @@ const taskExample = document.querySelector('#taskExample');
 const taskReferenceBlock = document.querySelector('#taskReferenceBlock');
 const taskReference = document.querySelector('#taskReference');
 const runLabel = document.querySelector('#runLabel');
-const imageAsset = 'herta.png';
+const imageAsset = '/img/herta.png';
 const startingCode = {
     htmlHeading: '<!doctype html>\n<html>\n  <body>\n    <!-- Add your h1 here -->\n  </body>\n</html>',
     htmlParagraph: '<!doctype html>\n<html>\n  <body>\n    <h1>My website</h1>\n    <!-- Add a paragraph here -->\n  </body>\n</html>',
-    htmlImage: '<main>\n  <h1>My gallery</h1>\n  <!-- Add the herta image below -->\n  <!-- Use: herta.png -->\n</main>',
+    htmlImage: '<main>\n  <h1>My gallery</h1>\n  <!-- Add the herta image below -->\n  <!-- Use: /img/herta.png -->\n</main>',
     htmlLink: '<nav>\n  <!-- Add a working link with an href -->\n</nav>',
     htmlComplete: '<header>\n  <h1>Northstar Studio</h1>\n</header>\n<main>\n  <!-- Add a paragraph, the image with alt text, and a working link -->\n</main>',
     cssColor: 'body {\n  /* Set both a background and text color */\n}',
@@ -63,7 +63,7 @@ const lessons = [
         phase: 'HTML',
         file: 'index.html',
         title: 'Add an image.',
-        description: 'The example uses an orchid; adapt its image-and-alt-text pattern using the provided herta.png image so your page shows visual content accessibly.',
+        description: 'The example uses an orchid; adapt its image-and-alt-text pattern using the provided /img/herta.png image so your page shows visual content accessibly.',
         example: '<img src="orchid.jpg" alt="A purple orchid">',
         code: startingCode.htmlImage, check: code => has('<img[^>]+src=["\'][^"\']+["\'][^>]+alt=["\'][^"\']+["\']')(code) && /herta\.png/i.test(code)
     },
