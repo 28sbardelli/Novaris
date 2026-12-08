@@ -13,6 +13,7 @@ const localIp = Object.values(networkInterfaces)
 
 app.set('view engine', 'ejs');
 app.set('views', join(projectDirectory, 'views'));
+app.use(express.static(join(projectDirectory, 'public')));
 
 app.get('/', (request, response) => {
     response.render('index', { title: 'Build a Website' });
@@ -21,21 +22,6 @@ app.get('/', (request, response) => {
 app.get('/index.html', (request, response) => {
     response.redirect('/');
 });
-
-const assetFiles = {
-    '/pa.css': 'pa.css',
-    '/pa.js': 'pa.js',
-    '/herta.png': 'herta.png',
-    '/logo.png': 'logo.png'
-};
-
-for (const [url, filename] of Object.entries(assetFiles)) {
-    app.get(url, (request, response, next) => {
-        response.sendFile(join(projectDirectory, filename), error => {
-            if (error) next(error);
-        });
-    });
-}
 
 app.use((request, response) => {
     response.status(404).send('Page not found');
