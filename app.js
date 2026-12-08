@@ -2,6 +2,7 @@ import express from 'express';
 import os from 'node:os';
 import http from 'node:http'
 import { Server } from 'socket.io'
+import { addsocket} from './socketio.js'
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -52,6 +53,6 @@ app.use((request, response) => {
     console.log(`Novaris Website Builder is running at http://${host}:${port}`);
 });*/
 
-
+addsocket(http, Server, app, port)
 
 export default app;
