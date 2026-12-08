@@ -312,18 +312,27 @@ const lessons = [
 
 lessons.forEach(lesson => { lesson.module ||= `${lesson.phase} Foundations`; });
 const moduleNames = [...new Set(lessons.map(lesson => lesson.module))];
-const curriculumVersion = 'website-builder-v4';
+const isOptionalLesson = index => lessons[index].module.endsWith('Deep Dive');
+const requiredLessonIndexes = lessons.map((_, index) => index).filter(index => !isOptionalLesson(index));
+const previousRequiredLesson = index => requiredLessonIndexes.filter(requiredIndex => requiredIndex < index).at(-1);
+const nextLesson = index => {
+    if (!isOptionalLesson(index)) return lessons.findIndex((_, nextIndex) => nextIndex > index && !isOptionalLesson(nextIndex));
+    return index + 1 < lessons.length ? index + 1 : -1;
+};
+const curriculumVersion = 'website-builder-v5';
 const savedState = JSON.parse(localStorage.getItem('codeLabCompletion') || '{}');
 const savedCompletion = savedState.version === curriculumVersion
     ? savedState.completed
+    : savedState.version === 'website-builder-v4' && Array.isArray(savedState.completed)
+        ? savedState.completed
     : savedState.version === 'website-builder-v3' && Array.isArray(savedState.completed)
         ? savedState.completed.map(index => index < 5 ? index : index < 10 ? index + 3 : index + 6)
         : savedState.version === 'website-builder-v2' && Array.isArray(savedState.completed)
             ? savedState.completed.filter(index => index !== 14).map(index => index < 5 ? index : index < 10 ? index + 3 : index + 6)
             : [];
 let completed = lessons.map((_, index) => savedCompletion.includes(index));
-let currentIndex = completed.findIndex(isDone => !isDone);
-if (currentIndex === -1) currentIndex = lessons.length - 1;
+let currentIndex = requiredLessonIndexes.find(index => !completed[index]);
+if (currentIndex === undefined) currentIndex = requiredLessonIndexes.at(-1);
 let currentCode = '';
 
 function updateLineNumbers() {
@@ -337,9 +346,10 @@ function saveProgress() {
 function renderNavigation() {
     let activeModule = '';
     lessonNav.innerHTML = lessons.map((lesson, index) => {
-        const locked = index > 0 && !completed[index - 1];
+        const prerequisite = previousRequiredLesson(index);
+        const locked = prerequisite !== undefined && !completed[prerequisite];
         const state = completed[index] ? '&#10003;' : index + 1;
-        const heading = lesson.module === activeModule ? '' : `<div class="module-nav-heading">${lesson.module}</div>`;
+        const heading = lesson.module === activeModule ? '' : `<div class="module-nav-heading">${lesson.module}${isOptionalLesson(index) ? ' (Optional)' : ''}</div>`;
         activeModule = lesson.module;
         return `${heading}<button class="lesson-item ${index === currentIndex ? 'is-active' : ''} ${completed[index] ? 'is-complete' : ''} ${locked ? 'is-locked' : ''}" data-lesson="${index}" type="button" ${locked ? 'disabled' : ''}><span class="lesson-state">${state}</span><span>${lesson.title}</span>${index === currentIndex ? '<span class="lesson-arrow">&#8250;</span>' : locked ? '<span class="lesson-lock">&#8226;</span>' : ''}</button>`;
     }).join('');
@@ -372,8 +382,8 @@ function renderLesson() {
     taskReferenceBlock.hidden = !lesson.reference;
     taskReference.textContent = lesson.reference || '';
     runLabel.textContent = lesson.phase === 'JavaScript' ? 'Run code' : 'Check task';
-    nextButton.hidden = !completed[currentIndex] || currentIndex >= lessons.length - 1;
-    const percent = Math.round((completed.filter(Boolean).length / lessons.length) * 100);
+    nextButton.hidden = !completed[currentIndex] || nextLesson(currentIndex) === -1;
+    const percent = Math.round((requiredLessonIndexes.filter(index => completed[index]).length / requiredLessonIndexes.length) * 100);
     progressText.textContent = `${percent}%`;
     progressBar.style.width = `${percent}%`;
     updateLineNumbers();
@@ -383,7 +393,8 @@ function renderLesson() {
 }
 
 function selectLesson(index) {
-    if (index > 0 && !completed[index - 1]) return;
+    const prerequisite = previousRequiredLesson(index);
+    if (prerequisite !== undefined && !completed[prerequisite]) return;
     currentIndex = index;
     renderLesson();
 }
@@ -460,7 +471,7 @@ function runCode() {
     completed[currentIndex] = true;
     saveProgress();
     renderNavigation();
-    nextButton.hidden = currentIndex >= lessons.length - 1;
+    nextButton.hidden = nextLesson(currentIndex) === -1;
 }
 
 codeEditor.addEventListener('input', () => {
@@ -529,7 +540,7 @@ codeEditor.addEventListener('keydown', event => {
     }
 });
 runButton.addEventListener('click', runCode);
-nextButton.addEventListener('click', () => selectLesson(currentIndex + 1));
+nextButton.addEventListener('click', () => selectLesson(nextLesson(currentIndex)));
 clearButton.addEventListener('click', clearOutput);
 resetButton.addEventListener('click', () => { codeEditor.value = currentCode; updateLineNumbers(); renderPreview(); clearOutput(); });
 
