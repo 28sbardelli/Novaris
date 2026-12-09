@@ -29,20 +29,27 @@ app.get('/rmmz', (request, response) => {
     response.render('rmmz')
 })
 
-const assetFiles = {
-    '/public/pa.css': 'pa.css',
-    '/public/pa.js': 'pa.js',
-    '/public/herta.png': 'herta.png',
-    '/public/logo.png': 'logo.png'
-};
+app.use(express.static(join(projectDirectory, 'public')));
 
-for (const [url, filename] of Object.entries(assetFiles)) {
-    app.get(url, (request, response, next) => {
-        response.sendFile(join(projectDirectory, filename), error => {
-            if (error) next(error);
-        });
-    });
-}
+app.get('/pa.css', (request, response) => {
+    response.sendFile(join(projectDirectory, 'public', 'css', 'pa.css'));
+});
+
+app.get('/public/css/pa.css', (request, response) => {
+    response.sendFile(join(projectDirectory, 'public', 'css', 'pa.css'));
+});
+
+app.get('/public/js/pa.js', (request, response) => {
+    response.sendFile(join(projectDirectory, 'public', 'js', 'pa.js'));
+});
+
+app.get('/public/img/herta.png', (request, response) => {
+    response.sendFile(join(projectDirectory, 'public', 'img', 'herta.png'));
+});
+
+app.get('/public/img/logo.png', (request, response) => {
+    response.sendFile(join(projectDirectory, 'public', 'img', 'logo.png'));
+});
 
 app.use((request, response) => {
     response.status(404).send('Page not found');

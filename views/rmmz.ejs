@@ -17,6 +17,8 @@
 
 <body>
 
+    <a href="/">Home</a>
+
     <div class="panel">
         <h2>Connection</h2>
         <p id="status">Connecting...</p>
@@ -29,15 +31,12 @@
         <button onclick="refreshGames()">Refresh Games</button>
     </div>
 
+    <p id="completedModules">Completed modules:</p>
+
     <div class="panel">
         <h2>Game Commands</h2>
-
-        <button onclick="sendCommand('OPEN_DOOR')">
-            Open Door
-        </button>
-
-        <button onclick="sendCommand('CLOSE_DOOR')">
-            Close Door
+        <button onclick="sendCommand('SEND_PROGRESS', seeCompleted())">
+            Send Progress
         </button>
 
         <button onclick="sendCommand('SEND_ID')">
@@ -124,6 +123,38 @@
         }
     </script>
 
+    <script>
+        function seeCompleted() {
+            const saved = JSON.parse(
+                localStorage.getItem('codeLabCompletion') || '{}'
+            );
+
+            const completedIndexes = new Set(saved.completed || []);
+
+            //console.log(completedIndexes)
+            const modules = {
+                'html101': [0, 1, 2, 3, 4],
+                'html102': [5, 6, 7],
+                'css101': [8, 9, 10, 11, 12, 13],
+                'css102': [14, 15, 16],
+                'js101': [17, 18, 19, 20, 21],
+                'js102': [22, 23, 24]
+            };
+
+            let completed = []
+
+            for (const [moduleName, lessonIndexes] of Object.entries(modules)) {
+                const isCompleted = lessonIndexes.every(index =>
+                    completedIndexes.has(index)
+                );
+
+                if (isCompleted) {
+                    completed.push(moduleName)
+                }
+            }
+            return completed
+        }
+    </script>
 </body>
 
 </html>

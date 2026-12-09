@@ -9,8 +9,7 @@ function addsocket(http, Server, app, port) {
 
     const games = new Map();
     const ALLOWED_COMMANDS = new Set([
-        'OPEN_DOOR',
-        'CLOSE_DOOR',
+        'SEND_PROGRESS',
         'SEND_ID'
     ]);
 
