@@ -10,69 +10,115 @@
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="/pa.css">
-    <title>Document</title>
+    <link rel="stylesheet" href="/css/pa.css">
+    <link rel="stylesheet" href="/css/rmmz.css">
+    <title>RMMZ Dashboard | Novaris</title>
     <script src="/socket.io/socket.io.js"></script>
 </head>
 
-<body>
+<body class="dashboard-page">
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="Novaris home">
+            <img class="brand-mark" src="/img/logo.png" alt="">
+            <span>Nova<span class="brand-accent">ris</span></span>
+        </a>
+        <div class="course-context">
+            <span class="context-label">Workspace</span>
+            <strong>RMMZ Dashboard</strong>
+        </div>
+        <nav class="top-actions" aria-label="Primary navigation">
+            <a class="nav-link" href="/">Course</a>
+            <a class="nav-link is-active" href="/rmmz" aria-current="page">RMMZ</a>
+        </nav>
+    </header>
 
-    <a href="/">Home</a>
+    <main class="dashboard-workspace">
+        <section class="dashboard-heading">
+            <div>
+                <span class="eyebrow">Connected workspace</span>
+                <h1>RMMZ dashboard</h1>
+            </div>
+            <p id="completedModules">Completed modules: none</p>
+        </section>
 
-    <div class="panel">
-        <h2>Connection</h2>
-        <p id="status">Connecting...</p>
+        <div class="dashboard-grid">
+            <section class="panel connection-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">Connection</span>
+                        <h2>Server status</h2>
+                    </div>
+                    <span class="status-indicator" id="statusDot" aria-hidden="true"></span>
+                </div>
+                <p class="connection-status" id="status">Connecting...</p>
 
-        <h3>Connected Games</h3>
-        <select id="gameSelect">
-            <option value="">All connected games</option>
-        </select>
+                <label class="field-label" for="gameSelect">Connected games</label>
+                <select id="gameSelect">
+                    <option value="">All connected games</option>
+                </select>
 
-        <button onclick="refreshGames()">Refresh Games</button>
-    </div>
+                <button class="secondary-button" type="button" onclick="refreshGames()">Refresh games</button>
+            </section>
 
-    <p id="completedModules">Completed modules:</p>
+            <section class="panel commands-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">Actions</span>
+                        <h2>Game commands</h2>
+                    </div>
+                </div>
+                <button class="dashboard-button" type="button" onclick="sendCommand('SEND_PROGRESS', seeCompleted())">
+                    Send progress
+                </button>
+                <button class="secondary-button" type="button" onclick="sendCommand('SEND_ID')">
+                    Show client ID
+                </button>
+            </section>
 
-    <div class="panel">
-        <h2>Game Commands</h2>
-        <button onclick="sendCommand('SEND_PROGRESS', seeCompleted())">
-            Send Progress
-        </button>
-
-        <button onclick="sendCommand('SEND_ID')">
-            Show the client's id
-        </button>
-    </div>
-
-    <div class="panel">
-        <h2>Event Log</h2>
-        <div id="log"></div>
-    </div>
+            <section class="panel log-panel">
+                <div class="panel-heading log-heading">
+                    <div>
+                        <span class="eyebrow">Diagnostics</span>
+                        <h2>Event log</h2>
+                    </div>
+                    <button class="reset-button" type="button" onclick="clearLog()">Clear</button>
+                </div>
+                <div id="log" class="event-log" aria-live="polite"></div>
+            </section>
+        </div>
+    </main>
 
     <script>
         const socket = io();
 
         const statusEl = document.getElementById("status");
+        const statusDot = document.getElementById("statusDot");
         const gameSelect = document.getElementById("gameSelect");
         const logEl = document.getElementById("log");
 
         function log(message) {
             const line = document.createElement("div");
+            line.className = "log-entry";
             line.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
             logEl.prepend(line);
         }
 
+        function clearLog() {
+            logEl.innerHTML = "";
+        }
+
         socket.on("connect", () => {
             statusEl.textContent = "Connected to server";
-            statusEl.style.color = "lightgreen";
-
+            statusEl.className = "connection-status is-connected";
+            statusDot.className = "status-indicator is-connected";
             log("Dashboard connected");
             refreshGames();
         });
 
         socket.on("disconnect", () => {
             statusEl.textContent = "Disconnected";
-            statusEl.style.color = "red";
+            statusEl.className = "connection-status is-disconnected";
+            statusDot.className = "status-indicator is-disconnected";
             log("Server disconnected");
         });
 
@@ -90,48 +136,30 @@
 
         function updateGameList(games) {
             const previous = gameSelect.value;
-
-            gameSelect.innerHTML =
-                '<option value="">All connected games</option>';
+            gameSelect.innerHTML = '<option value="">All connected games</option>';
 
             games.forEach(game => {
                 const option = document.createElement("option");
-
                 option.value = game.id;
                 option.textContent = game.name + " (" + game.id + ")";
-
                 gameSelect.appendChild(option);
             });
 
-            if (previous) {
-                gameSelect.value = previous;
-            }
-
+            if (previous) gameSelect.value = previous;
             log("Game list updated: " + games.length + " game(s)");
         }
 
         function sendCommand(command, args = {}) {
             const target = gameSelect.value || null;
-
-            socket.emit("gameCommand", {
-                command,
-                args,
-                target
-            });
-
+            socket.emit("gameCommand", { command, args, target });
             log("Sent command: " + command);
         }
     </script>
 
     <script>
         function seeCompleted() {
-            const saved = JSON.parse(
-                localStorage.getItem('codeLabCompletion') || '{}'
-            );
-
+            const saved = JSON.parse(localStorage.getItem('codeLabCompletion') || '{}');
             const completedIndexes = new Set(saved.completed || []);
-
-            //console.log(completedIndexes)
             const modules = {
                 'html101': [0, 1, 2, 3, 4],
                 'html102': [5, 6, 7],
@@ -141,19 +169,18 @@
                 'js102': [22, 23, 24]
             };
 
-            let completed = []
-
+            const completed = [];
             for (const [moduleName, lessonIndexes] of Object.entries(modules)) {
-                const isCompleted = lessonIndexes.every(index =>
-                    completedIndexes.has(index)
-                );
-
-                if (isCompleted) {
-                    completed.push(moduleName)
-                }
+                if (lessonIndexes.every(index => completedIndexes.has(index))) completed.push(moduleName);
             }
-            return completed
+
+            document.getElementById('completedModules').textContent = completed.length
+                ? `Completed modules: ${completed.join(', ')}`
+                : 'Completed modules: none';
+            return completed;
         }
+
+        seeCompleted();
     </script>
 </body>
 
