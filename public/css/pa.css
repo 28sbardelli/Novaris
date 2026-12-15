@@ -1035,3 +1035,18 @@ code {
     overflow: auto;
     user-select: text
 }
+
+.progress-reset-button {
+    margin-top: 10px;
+    padding: 0;
+    border: 0;
+    color: var(--muted);
+    background: none;
+    font-size: 11px;
+    cursor: pointer
+}
+
+.progress-reset-button:hover,
+.progress-reset-button:focus-visible {
+    color: var(--ink)
+}

@@ -6,6 +6,7 @@ const runButton = document.querySelector('#runButton');
 const nextButton = document.querySelector('#nextButton');
 const clearButton = document.querySelector('#clearButton');
 const resetButton = document.querySelector('#resetButton');
+const progressResetButton = document.querySelector('#progressResetButton');
 const previewFrame = document.querySelector('#previewFrame');
 const cssFileTab = document.querySelector('#cssFileTab');
 const htmlFileTab = document.querySelector('#htmlFileTab');
@@ -596,6 +597,13 @@ runButton.addEventListener('click', runCode);
 nextButton.addEventListener('click', () => selectLesson(nextLesson(currentIndex)));
 clearButton.addEventListener('click', clearOutput);
 resetButton.addEventListener('click', () => { codeEditor.value = currentCode; updateLineNumbers(); renderPreview(); clearOutput(); });
+progressResetButton.addEventListener('click', () => {
+    if (!window.confirm('Reset all course progress? This cannot be undone.')) return;
+    completed = lessons.map(() => false);
+    saveProgress();
+    currentIndex = requiredLessonIndexes[0];
+    renderLesson();
+});
 cssFileTab.addEventListener('click', () => showProjectFile(false));
 htmlFileTab.addEventListener('click', () => showProjectFile(true));
 
