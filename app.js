@@ -29,6 +29,16 @@ app.get('/rmmz', (request, response) => {
     response.render('rmmz')
 })
 
+const rmmzProjectDirectory = join(projectDirectory, 'rmmz', 'distribution', 'Project1');
+
+// Serve the game's assets under both the dashboard URL and the project path.
+app.use('/rmmzgame', express.static(rmmzProjectDirectory));
+app.use('/rmmz/distribution/Project1', express.static(rmmzProjectDirectory));
+
+app.get('/rmmzgame', (request, response) => {
+    response.redirect('/rmmzgame/')
+});
+
 app.use(express.static(join(projectDirectory, 'public')));
 
 app.get('/pa.css', (request, response) => {

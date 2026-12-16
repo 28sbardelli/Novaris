@@ -129,7 +129,7 @@
             case "SEND_PROGRESS":
 
                 for (const i in data.args) {
-                    if (data.args[i] == 'html101') {
+                    /*if (data.args[i] == 'html101') {
                         $gameSwitches.setValue(1, true);
                     }
                     if (data.args[i] == 'html102') {
@@ -146,6 +146,81 @@
                     }
                     if (data.args[i] == 'js102') {
                         $gameSwitches.setValue(6, true);
+                    }*/
+                    if (data.args[i] ==='1'){
+                        $gameSwitches.setValue(1, true)
+                    }
+                    if (data.args[i] ==='2'){
+                        $gameSwitches.setValue(2, true)
+                    }
+                    if (data.args[i] ==='3'){
+                        $gameSwitches.setValue(3, true)
+                    }
+                    if (data.args[i] ==='4'){
+                        $gameSwitches.setValue(4, true)
+                    }
+                    if (data.args[i] ==='5'){
+                        $gameSwitches.setValue(5, true)
+                    }
+                    if (data.args[i] ==='6'){
+                        $gameSwitches.setValue(6, true)
+                    }
+                    if (data.args[i] ==='7'){
+                        $gameSwitches.setValue(7, true)
+                    }
+                    if (data.args[i] ==='8'){
+                        $gameSwitches.setValue(8, true)
+                    }
+                    if (data.args[i] ==='9'){
+                        $gameSwitches.setValue(9, true)
+                    }
+                    if (data.args[i] ==='10'){
+                        $gameSwitches.setValue(10, true)
+                    }
+                    if (data.args[i] ==='11'){
+                        $gameSwitches.setValue(11, true)
+                    }
+                    if (data.args[i] ==='12'){
+                        $gameSwitches.setValue(12, true)
+                    }
+                    if (data.args[i] ==='13'){
+                        $gameSwitches.setValue(13, true)
+                    }
+                    if (data.args[i] ==='14'){
+                        $gameSwitches.setValue(14, true)
+                    }
+                    if (data.args[i] ==='15'){
+                        $gameSwitches.setValue(15, true)
+                    }
+                    if (data.args[i] ==='16'){
+                        $gameSwitches.setValue(16, true)
+                    }
+                    if (data.args[i] ==='17'){
+                        $gameSwitches.setValue(17, true)
+                    }
+                    if (data.args[i] ==='18'){
+                        $gameSwitches.setValue(18, true)
+                    }
+                    if (data.args[i] ==='19'){
+                        $gameSwitches.setValue(19, true)
+                    }
+                    if (data.args[i] ==='20'){
+                        $gameSwitches.setValue(20, true)
+                    }
+                    if (data.args[i] ==='21'){
+                        $gameSwitches.setValue(21, true)
+                    }
+                    if (data.args[i] ==='22'){
+                        $gameSwitches.setValue(22, true)
+                    }
+                    if (data.args[i] ==='23'){
+                        $gameSwitches.setValue(23, true)
+                    }
+                    if (data.args[i] ==='24'){
+                        $gameSwitches.setValue(24, true)
+                    }
+                    if (data.args[i] ==='25'){
+                        $gameSwitches.setValue(25, true)
                     }
                 }
                 break;
