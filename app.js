@@ -36,7 +36,7 @@ app.use('/rmmzgame', express.static(rmmzProjectDirectory));
 app.use('/rmmz/distribution/Project1', express.static(rmmzProjectDirectory));
 
 app.get('/rmmzgame', (request, response) => {
-    response.redirect('/rmmzgame/')
+    response.sendFile('./rmmz/distribution/Project1/index.html')
 });
 
 app.use(express.static(join(projectDirectory, 'public')));
